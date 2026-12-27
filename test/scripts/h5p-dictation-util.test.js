@@ -3,6 +3,30 @@ import Sentence from '@scripts/h5p-dictation-sentence.js';
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 
+describe('Multi-word alternatives with a custom word separator', () => {
+  const testCases = [
+    { solution: 'programming|C++ course', answer: 'C++ course' },
+    { solution: 'Room (A)|Room A', answer: 'Room A' },
+    { solution: 'Dr. Smith|Drs Smith', answer: 'Drs Smith' },
+    { solution: 'a $& b', answer: 'a $& b' },
+  ];
+
+  for (const { solution, answer } of testCases) {
+    test(`Match "${answer}" literally in "${solution}"`, () => {
+      const sentence = Object.assign(Object.create(Sentence.prototype), {
+        params: { wordSeparator: '/' },
+        solutionText: solution,
+        inputField: { value: answer },
+        mistakesMax: 1,
+      });
+
+      const { score, words } = sentence.computeResults();
+      assert.equal(score.match, 1);
+      assert.equal(words[0].answer, answer);
+    });
+  }
+});
+
 describe('Does the string contain RTL characters?', () => {
   const testCasesRTL = [
     { string: 'abc', result: false },
