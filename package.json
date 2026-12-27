@@ -2,7 +2,7 @@
   "name": "h5p-dictation",
   "description": "Let your students train their listening comprehension and spelling skills.",
   "scripts": {
-    "test": "jest",
+    "test": "node --import ./test/alias.js --test \"test/**/*.test.js\"",
     "lint": "stylelint './src/**/*.scss' && eslint './src/**/*.js' && eslint './test/**/*.js'",
     "build": "webpack --mode=production",
     "watch": "webpack --mode=development --watch"
@@ -18,28 +18,12 @@
     "url": "https://github.com/otacke/h5p-dictation/issues"
   },
   "homepage": "https://github.com/otacke/h5p-dictation#readme",
-  "jest": {
-    "moduleNameMapper": {
-      "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/test/__mocks__/fileMock.js",
-      "\\.(css|less)$": "<rootDir>/src/stylesheets/",
-      "^@services(.*)$": "<rootDir>/src/scripts/services$1",
-      "^@scripts(.*)$": "<rootDir>/src/scripts$1"
-    },
-    "testPathIgnorePatterns": [
-      "<rootDir>/node_modules/",
-      "<rootDir>/src/stylesheets/"
-    ]
-  },
   "devDependencies": {
     "@babel/core": "^8.1.7",
     "@babel/preset-env": "^8.1.5",
-    "@jest/globals": "^30.5.2",
-    "babel-jest": "^30.5.2",
     "babel-loader": "^10.1.1",
     "css-loader": "^7.1.5",
     "eslint-config-snordian-h5p": "github:otacke/eslint-config-snordian-h5p",
-    "eslint-plugin-jest": "^29.17.5",
-    "jest": "^30.5.2",
     "mini-css-extract-plugin": "^2.10.2",
     "regenerator-runtime": "^0.14.1",
     "sass": "^1.109.0",

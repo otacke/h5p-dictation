@@ -1,6 +1,7 @@
 import Util from '@services/util.js';
 import Sentence from '@scripts/h5p-dictation-sentence.js';
-import { describe, expect, test } from '@jest/globals';
+import { describe, test } from 'node:test';
+import assert from 'node:assert/strict';
 
 describe('Does the string contain RTL characters?', () => {
   const testCasesRTL = [
@@ -15,7 +16,7 @@ describe('Does the string contain RTL characters?', () => {
 
   testCasesRTL.forEach((testCase) => {
     test(`Does "${testCase.string}" contain RTL characters?`, () => {
-      expect(Util.containsRTLCharacters(testCase.string)).toBe(testCase.result);
+      assert.equal(Util.containsRTLCharacters(testCase.string), testCase.result);
     });
   });
 });
@@ -39,7 +40,7 @@ describe('Strip punctuation from string', () => {
 
   testCasesStripPunctuation.forEach((testCase) => {
     test(`Is "${testCase.string}" stripped to "${testCase.result}"`, () => {
-      expect(Sentence.stripPunctuation(testCase.string)).toBe(testCase.result);
+      assert.equal(Sentence.stripPunctuation(testCase.string), testCase.result);
     });
   });
 });
@@ -63,7 +64,7 @@ describe('Add spaces to string', () => {
 
   testCasesAddSpaces.forEach((testCase) => {
     test(`Is "${testCase.string}" expanded to "${testCase.result}"`, () => {
-      expect(Sentence.addSpaces(testCase.string)).toBe(testCase.result);
+      assert.equal(Sentence.addSpaces(testCase.string), testCase.result);
     });
   });
 });
@@ -83,9 +84,10 @@ describe('Replace full width characters with half width characters', () => {
   ];
 
   test('Do all full width characters get replaced with their regular width counterparts?', () => {
-    expect(
+    assert.equal(
       Sentence.replaceFullwidthWithHalfwidth(testCasesReplaceFullwidth[0].string, { autosplit: true }),
-    ).toBe(testCasesReplaceFullwidth[0].result);
+      testCasesReplaceFullwidth[0].result,
+    );
   });
 });
 
@@ -104,7 +106,7 @@ describe('Add spaces to string without splitting automatically', () => {
 
   testCasesAutosplitOff.forEach((testCase) => {
     test(`Is "${testCase.string}" kept as "${testCase.result}"`, () => {
-      expect(Sentence.addSpaces(testCase.string, { autosplit: false })).toBe(testCase.result);
+      assert.equal(Sentence.addSpaces(testCase.string, { autosplit: false }), testCase.result);
     });
   });
 });
@@ -132,7 +134,7 @@ describe('Add spaces to string without splitting automatically', () => {
   // Autosplit on
   testCasesAutosplitOn.forEach((testCase) => {
     test(`Is "${testCase.string}" expanded to "${testCase.result}"`, () => {
-      expect(Sentence.addSpaces(testCase.string, { autosplit: true })).toBe(testCase.result);
+      assert.equal(Sentence.addSpaces(testCase.string, { autosplit: true }), testCase.result);
     });
   });
 });
