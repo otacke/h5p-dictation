@@ -564,7 +564,7 @@ class Sentence {
           alternative = alternative.trim();
           if (alternative.indexOf(' ') !== -1) {
             const escapedAlternative = alternative.replace(/ /g, Sentence.SPACE_ESCAPE);
-            input = input.replace(new RegExp(alternative, 'g'), escapedAlternative);
+            input = input.replaceAll(alternative, () => escapedAlternative);
           }
         });
       });
