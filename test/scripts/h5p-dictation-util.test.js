@@ -9,6 +9,10 @@ describe('Multi-word alternatives with a custom word separator', () => {
     { solution: 'Room (A)|Room A', answer: 'Room A' },
     { solution: 'Dr. Smith|Drs Smith', answer: 'Drs Smith' },
     { solution: 'a $& b', answer: 'a $& b' },
+    { solution: 'New York|New York City', answer: 'New York City' },
+    { solution: 'New York City|New York', answer: 'New York City' },
+    { solution: 'New York|New York City', answer: 'New York' },
+    { solution: 'York City|New York City', answer: 'New York City' },
   ];
 
   for (const { solution, answer } of testCases) {

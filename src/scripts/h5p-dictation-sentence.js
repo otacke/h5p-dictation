@@ -556,17 +556,17 @@ class Sentence {
 
     // In case our wordSeparator is not space, we must replace spaces by the separator
     if (' ' !== this.params.wordSeparator) {
-      // If we have one alternative with multiple words, we want to escape the spaces
-      wordsSolution.forEach( (solutionPart) => {
-        const alternatives = solutionPart.split('|');
+      // If we have alternatives with multiple words, we want to escape the spaces
+      const multiWordAlternatives = wordsSolution
+        .flatMap((solutionPart) => solutionPart.split('|'))
+        .map((alternative) => alternative.trim())
+        .filter((alternative) => alternative.includes(' '))
+        // Longest first, otherwise "New York" would break up "New York City"
+        .sort((a, b) => b.length - a.length);
 
-        alternatives.forEach((alternative) => {
-          alternative = alternative.trim();
-          if (alternative.indexOf(' ') !== -1) {
-            const escapedAlternative = alternative.replace(/ /g, Sentence.SPACE_ESCAPE);
-            input = input.replaceAll(alternative, () => escapedAlternative);
-          }
-        });
+      multiWordAlternatives.forEach((alternative) => {
+        const escapedAlternative = alternative.replace(/ /g, Sentence.SPACE_ESCAPE);
+        input = input.replaceAll(alternative, () => escapedAlternative);
       });
 
       // And then unescape spaces
