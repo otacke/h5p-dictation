@@ -326,7 +326,7 @@ class Solution {
     if (word.type === 'wrong' || word.type === 'added' || word.type === 'typo') {
       const wrongInput = document.createElement('span');
       wrongInput.classList.add(`h5p-answer-${word.type}`);
-      wrongInput.innerHTML = word.answer;
+      wrongInput.innerText = word.answer;
       wordDOM.appendChild(wrongInput);
     }
 
@@ -334,7 +334,7 @@ class Solution {
     if (word.type !== 'added') {
       const correctSolution = document.createElement('span');
       correctSolution.classList.add(`h5p-solution-${word.type}`);
-      correctSolution.innerHTML = word.solution;
+      correctSolution.innerText = word.solution;
       wordDOM.appendChild(correctSolution);
     }
 

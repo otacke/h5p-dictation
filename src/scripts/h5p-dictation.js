@@ -265,7 +265,7 @@ class Dictation extends H5P.Question {
       // No content was given
       const message = document.createElement('div');
       message.classList.add('h5p-dictation-no-content');
-      message.innerHTML = 'I really need at least one sound sample and text for it :-)';
+      message.innerText = 'I really need at least one sound sample and text for it :-)';
       this.content.appendChild(message);
     }
     else {
